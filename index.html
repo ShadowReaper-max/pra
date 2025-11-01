@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Responsive</title>
+  <style>
+    /* Base reset + sensible defaults */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* Background: make it responsive */
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem; /* allow breathing room on small screens */
+      background-image: url('purple mountain.jpg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover; /* previous fixed pixel size made it non-responsive */
+      background-color: #1a1226; /* fallback color while image loads */
+    }
+
+    /* Card / wrapper */
+    .wrapper {
+      width: min(420px, 100%);
+      max-width: 420px;
+      background: rgba(255,255,255,0.04); /* translucent card */
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1.5rem;
+      color: #fff;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 3.5vw, 2rem);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    /* Accessible visually-hidden label utility */
+    .visually-hidden {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap;
+      border: 0;
+      padding: 0;
+      margin: -1px;
+    }
+
+    /* Input fields */
+    .field {
+      width: 100%;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.03);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: box-shadow .12s ease, border-color .12s ease, transform .06s ease;
+    }
+
+    input:focus {
+      border-color: rgba(125,102,255,0.95);
+      box-shadow: 0 6px 18px rgba(98, 80, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    ::placeholder {
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* Links and helper text */
+    .helpers {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .helpers .forgot {
+      color: #ffffff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,0.12);
+      font-size: 0.95rem;
+    }
+
+    /* Primary button (submit) */
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #7b61ff 0%, #2d9cff 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(45,156,255,0.18);
+      transition: transform .08s ease, box-shadow .12s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:focus { outline: 3px solid rgba(125,102,255,0.18); outline-offset: 2px; }
+
+    /* Register line */
+    .register {
+      text-align: center;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+      color: rgba(255,255,255,0.95);
+    }
+    .register a {
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,0.12);
+      margin-left: 0.35rem;
+    }
+
+    /* Small screens adjustments */
+    @media (max-width: 420px) {
+      body {
+        align-items: flex-start;
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+      }
+      .wrapper {
+        padding: 1.25rem;
+      }
+      .helpers {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .4rem;
+      }
+    }
+
+    /* If the device height is small, allow scrolling instead of overflow hidden */
+    @media (max-height: 520px) {
+      body { align-items: flex-start; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper" role="main" aria-labelledby="login-heading">
+    <h1 id="login-heading">Login</h1>
+
+    <!-- If you want the button to go to index1.html, set the form action.
+         Leaving method="get" for a simple redirect; change to POST if you handle auth server-side. -->
+    <form action="index1.html" method="get" novalidate>
+      <div class="field">
+        <label for="username" class="visually-hidden">Username</label>
+        <input id="username" name="username" type="text" placeholder="Username" required autocomplete="username" />
+      </div>
+
+      <div class="field">
+        <label for="password" class="visually-hidden">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" required autocomplete="current-password" />
+      </div>
+
+      <div class="helpers">
+        <div></div> <!-- spacer to keep layout balanced -->
+        <a class="forgot" href="#" aria-label="Forgot password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+
+      <div class="register">
+        <span>Don't have an account?</span>
+        <a href="admision.html">Register</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
